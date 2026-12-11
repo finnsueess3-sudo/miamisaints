@@ -8,12 +8,31 @@
     "nodes": 387,
     "edges": 390
   },
-  "invalidRoadShortcutsFiltered": ["road_0133", "road_0134"],
+  "invalidRoadShortcutsFiltered": [
+    "road_0133",
+    "road_0134"
+  ],
   "verifiedBridgeRoutes": {
-    "road_0071": {"startSurfaceY": 0.09, "endSurfaceY": 7.78, "role": "West Mainland ramp up to MainBridge"},
-    "road_0072": {"startSurfaceY": 7.78, "endSurfaceY": 0.09, "role": "MainBridge ramp down to West Mainland"},
-    "road_0076": {"startSurfaceY": 7.78, "endSurfaceY": 7.78, "role": "MainBridge deck connector"},
-    "road_0077": {"startSurfaceY": 7.78, "endSurfaceY": 7.78, "role": "MainBridge deck connector"}
+    "road_0071": {
+      "startSurfaceY": 0.09,
+      "endSurfaceY": 7.78,
+      "role": "West Mainland ramp up to MainBridge"
+    },
+    "road_0072": {
+      "startSurfaceY": 7.78,
+      "endSurfaceY": 0.09,
+      "role": "MainBridge ramp down to West Mainland"
+    },
+    "road_0076": {
+      "startSurfaceY": 7.78,
+      "endSurfaceY": 7.78,
+      "role": "MainBridge deck connector"
+    },
+    "road_0077": {
+      "startSurfaceY": 7.78,
+      "endSurfaceY": 7.78,
+      "role": "MainBridge deck connector"
+    }
   },
   "npcRouteGraph": {
     "directedSegmentsAfterFiltering": 352,

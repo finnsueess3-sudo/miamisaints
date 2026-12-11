@@ -30,7 +30,7 @@ def main() -> int:
     created = 0
     skipped = 0
     for index, packed_path in enumerate(packed, 1):
-        target = packed_path.with_suffix('')
+        target = packed_path.with_suffix('')  # city.glb.xz -> city.glb
         if valid_glb(target):
             skipped += 1
             print(f'[{index}/{len(packed)}] already valid: {target.name}')
@@ -53,6 +53,8 @@ def main() -> int:
             temporary.unlink(missing_ok=True)
             raise RuntimeError(f'Final validation failed for {target.name}')
         temporary.replace(target)
+        created += 1
+        # Remove only after the decoded GLB has passed its integrity check.
         packed_path.unlink()
 
     all_glbs = sorted(ROOT.rglob('*.glb'))
