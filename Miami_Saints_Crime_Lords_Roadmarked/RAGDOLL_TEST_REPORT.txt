@@ -1,0 +1,29 @@
+MIAMI SAINTS – VEHICLE / PEDESTRIAN REACTION TEST REPORT
+========================================================
+
+Implemented:
+- Player red sports car can knock down NPC pedestrians.
+- NPC traffic cars can knock down NPC pedestrians.
+- NPC traffic cars can knock down the Dealer while he is on foot.
+- Fast vehicle motion is checked with a swept oriented vehicle footprint.
+- All NPCs use the shared humanoid rig and the supplied crash clips to begin
+  the fall/roll reaction.
+- After the short animation lead-in, 20 humanoid body nodes are simulated with
+  gravity, impact impulse and linked joint-distance constraints.
+- Each body node uses swept sphere-centre and six-direction radial probes
+  against the original GLB collision meshes, including floors and walls.
+- NPCs blend back to Idle after their physical knockdown period and resume
+  their normal pedestrian behaviour.
+- Player fall recovery remains animation-based.
+
+Static validation performed for this package:
+- JavaScript module syntax check: passed.
+- Python run_game.py syntax check: passed.
+- Original source archive integrity: checked before editing.
+- Existing GLB collision BVHs, world transforms and spatial hash are reused by
+  the ragdoll solver; no generated building boxes are introduced.
+
+Runtime limitation:
+- An interactive WebGL/browser physics test was not available in this build
+  environment. The code is syntax-checked, but the new ragdoll's visual tuning,
+  collision feel and frame-rate impact should still be tested in the game.
