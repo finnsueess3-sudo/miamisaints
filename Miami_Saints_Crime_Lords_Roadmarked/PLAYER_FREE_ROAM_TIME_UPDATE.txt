@@ -1,0 +1,26 @@
+MIAMI SAINTS - PLAYER FREE-ROAM / GAME CLOCK UPDATE
+
+PLAYER MOVEMENT
+- Player movement now accepts valid upward-facing walk surfaces from the original city GLB outside the authored pedestrian polygons.
+- The system still checks real surface height and slope; it does not create a fake floor plane.
+- The player is blocked by nearby original GLB geometry using swept body-height rays and endpoint capsule clearance.
+- Local BVH/grid candidates are used for player checks to avoid querying every city mesh on each movement frame.
+- Water and excluded non-walkable surfaces remain non-walkable.
+
+CLIMB / VAULT ANIMATION AUDIT
+- The_Miami_Dealer.glb was opened and its animation list was checked.
+- 65 animation clips are present.
+- No clip name or animation matching climb, vault, step-over, obstacle, mantle, or jump-over was found.
+- Therefore no climbing/overstepping action has been enabled. Objects remain blocking obstacles; the requested 1.5x-height traversal is not activated without a matching animation.
+
+GAME TIME AND LIGHTING
+- Added an in-game clock at the bottom-right of the screen.
+- One full in-game day lasts 24 real-time minutes (one in-game minute per real second).
+- Starting time is approximately 10:04 AM.
+- Sunrise, sunset, ambient light, directional sunlight position/intensity, background, fog and street-lamp blend are eased smoothly.
+- N still requests a temporary day/night override; the transition now eases instead of snapping.
+
+START
+1. Open the folder Miami_Saints_Crime_Lords_Roadmarked in VS Code.
+2. In its terminal run: py prepare_assets.py
+3. Open index.html with Live Server.
