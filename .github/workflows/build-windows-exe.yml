@@ -10,10 +10,39 @@ permissions:
   contents: write
 
 jobs:
+  preflight:
+    name: Check game files
+    runs-on: ubuntu-latest
+    outputs:
+      game_files_present: ${{ steps.check.outputs.present }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Check required game folder
+        id: check
+        shell: bash
+        run: |
+          if [ -f "Miami_Saints_Crime_Lords_Roadmarked/index.html" ] && [ -f "Miami_Saints_Crime_Lords_Roadmarked/run_game.py" ] && [ -f "Miami_Saints_Crime_Lords_Roadmarked/city-miami-saints-roadmarked.glb.xz" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "The game folder is not uploaded yet. See UPLOAD_GAME_FILES.md."
+          fi
+
+  explain-missing-files:
+    name: Explain missing game files
+    needs: preflight
+    if: needs.preflight.outputs.game_files_present != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show upload instructions
+        run: |
+          echo "::notice title=Game files missing::Upload Miami_Saints_Crime_Lords_Roadmarked/ as described in UPLOAD_GAME_FILES.md. The EXE build will then run automatically."
+
   build-windows:
     name: Build Windows x64 EXE
-    # Avoid a misleading failed build before the large game folder is uploaded.
-    if: ${{ hashFiles('Miami_Saints_Crime_Lords_Roadmarked/index.html') != '' }}
+    needs: preflight
+    if: needs.preflight.outputs.game_files_present == 'true'
     runs-on: windows-latest
     steps:
       - name: Check out source
