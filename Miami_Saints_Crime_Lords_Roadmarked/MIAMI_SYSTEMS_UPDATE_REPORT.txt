@@ -1,0 +1,51 @@
+MIAMI SAINTS - SYSTEMS UPDATE
+================================
+
+Implemented in this build
+-------------------------
+1. NPC ragdoll stability:
+   - Bone scale is explicitly restored from the source rig every ragdoll pose.
+   - Joint-distance solver uses more constraint iterations.
+   - Verlet velocity is damped and capped to reduce explosive limb motion.
+   - Ragdoll collision remains tested against the original GLB collision meshes.
+   Note: A full visual in-browser ragdoll test was not available in this build environment.
+
+2. NPC population:
+   - The 31 original NPC GLB rigs remain the source models.
+   - Added independent skinned-mesh clones using Three.js SkeletonUtils.clone.
+   - Target population is 62 pedestrians, subject to finding valid walkable spawn points.
+   - Clones receive independent animation mixers and spawn across the authored pedestrian zones.
+
+3. NPC performance:
+   - Pedestrians farther than 80m update at a reduced cadence.
+   - Pedestrians farther than 135m update at a lower cadence.
+   - Nearby NPCs and all active ragdolls continue at full update rate.
+   - Clones share immutable geometry/material resources rather than loading duplicate GLB files.
+
+4. Day/night:
+   - Existing 24-minute day/night cycle retained.
+   - Night ambient and sunlight levels reduced for a more obvious dark-night look.
+   - Existing street lamp and vehicle headlight switching retained.
+
+5. Building visibility:
+   - Existing camera-to-player occlusion system retained.
+   - Transparency patch radius and strength reduced so only a smaller blocking patch fades.
+   - The rest of each building remains opaque.
+
+6. Traffic:
+   - Existing road-lane routing, car-following and GLB obstacle avoidance retained.
+   - Added a forward-corridor pedestrian yield/braking check for traffic cars.
+
+Preserved
+---------
+- Original Miami city GLB and road data.
+- Original 31 NPC GLB models and player GLB.
+- Existing vehicles, player controls, loading screen, clock and animation assets.
+
+Validation
+----------
+- JavaScript module syntax checked with Node.js --check.
+- ZIP archive CRC/integrity checked after packaging.
+- Local asset paths and source files preserved.
+- Full browser/WebGL gameplay test was not available; in-game visual behavior,
+  performance and the final pedestrian count should be confirmed on the user's PC.
