@@ -11,38 +11,61 @@ permissions:
 
 jobs:
   preflight:
-    name: Check game files
+    name: Check game source and 3D assets
     runs-on: ubuntu-latest
     outputs:
-      game_files_present: ${{ steps.check.outputs.present }}
+      assets_ready: ${{ steps.check.outputs.ready }}
     steps:
       - name: Check out source
         uses: actions/checkout@v7
-      - name: Check required game folder
+
+      - name: Check required source and character models
         id: check
         shell: bash
         run: |
-          if [ -f "Miami_Saints_Crime_Lords_Roadmarked/index.html" ] && [ -f "Miami_Saints_Crime_Lords_Roadmarked/run_game.py" ] && [ -f "Miami_Saints_Crime_Lords_Roadmarked/city-miami-saints-roadmarked.glb.xz" ]; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
+          missing=0
+          required=(
+            "Miami_Saints_Crime_Lords_Roadmarked/index.html"
+            "Miami_Saints_Crime_Lords_Roadmarked/run_game.py"
+            "Miami_Saints_Crime_Lords_Roadmarked/city-miami-saints-roadmarked.glb.xz"
+            "Miami_Saints_Crime_Lords_Roadmarked/characters/player/The_Miami_Dealer.glb.xz"
+            "Miami_Saints_Crime_Lords_Roadmarked/characters/animations/The_Soldier@punch.glb"
+            "Miami_Saints_Crime_Lords_Roadmarked/roads/road_network.json"
+            "Miami_Saints_Crime_Lords_Roadmarked/roads/pedestrian_zones_data.js"
+          )
+          for file in "${required[@]}"; do
+            if [ ! -s "$file" ]; then
+              echo "::error title=Missing required asset::$file"
+              missing=1
+            fi
+          done
+          npc_count=$(find "Miami_Saints_Crime_Lords_Roadmarked/characters/npc" -maxdepth 1 -type f -name '*.glb.xz' 2>/dev/null | wc -l | tr -d ' ')
+          echo "NPC character models found: $npc_count"
+          if [ "$npc_count" -lt 30 ]; then
+            echo "::error title=Missing NPC models::Expected at least 30 .glb.xz NPC models, found $npc_count"
+            missing=1
+          fi
+          if [ "$missing" -eq 0 ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            echo "present=false" >> "$GITHUB_OUTPUT"
-            echo "The game folder is not uploaded yet. See UPLOAD_GAME_FILES.md."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Build waiting for assets::Extract the source and GLB upload packages into this repository. See UPLOAD_GAME_FILES.md and GLB_ASSETS_TO_ADD_LATER.txt."
           fi
 
   explain-missing-files:
-    name: Explain missing game files
+    name: Explain missing source or models
     needs: preflight
-    if: needs.preflight.outputs.game_files_present != 'true'
+    if: needs.preflight.outputs.assets_ready != 'true'
     runs-on: ubuntu-latest
     steps:
-      - name: Show upload instructions
+      - name: Show exact upload instructions
         run: |
-          echo "::notice title=Game files missing::Upload Miami_Saints_Crime_Lords_Roadmarked/ as described in UPLOAD_GAME_FILES.md. The EXE build will then run automatically."
+          echo "Upload the complete source and all GLB assets. The EXE build is intentionally skipped until the city, player, at least 30 NPC models and Punch animation are present."
 
   build-windows:
     name: Build Windows x64 EXE
     needs: preflight
-    if: needs.preflight.outputs.game_files_present == 'true'
+    if: needs.preflight.outputs.assets_ready == 'true'
     runs-on: windows-latest
     steps:
       - name: Check out source
