@@ -1,0 +1,49 @@
+MIAMI SAINTS – 404 FIXED START PACKAGE
+=====================================
+
+THE REPORTED 404 CAUSE
+----------------------
+The compact archive stores 33 original models as .glb.xz to reduce download
+size. index.html requests city-miami-saints-roadmarked.glb. VS Code Live Server
+is a static server and cannot turn .glb.xz into .glb, so it returns 404.
+
+RECOMMENDED START – ONE DOUBLE CLICK
+-----------------------------------
+1. Extract this ZIP completely.
+2. Open the inner folder: Miami_Saints_Crime_Lords_Roadmarked
+3. Double-click START_MIAMI.cmd
+4. A browser tab opens automatically at http://127.0.0.1:8000 (or the next
+   available port).
+5. Keep the black server window open while playing.
+
+IMPORTANT: Do NOT click VS Code “Go Live” for this compact package.
+START_MIAMI.cmd launches the included server that transparently serves .glb.xz
+files as valid original GLB data. The browser never receives compressed bytes.
+
+ALTERNATIVE – USE VS CODE LIVE SERVER ON PORT 5500
+-------------------------------------------------
+If you specifically want Go Live, open a terminal in this same inner folder
+and run:  py prepare_assets.py
+Wait until it reports 33 normal GLB files ready. It expands all models to
+normal .glb files and removes the .xz copies after verifying them. Then click
+Go Live. Do not skip this preparation step.
+
+EXPECTED CITY FILE
+------------------
+The page requests: ./city-miami-saints-roadmarked.glb
+The compact source asset is: city-miami-saints-roadmarked.glb.xz
+The included server maps the first request to the second and sends Content-Type
+model/gltf-binary with the original GLB signature (glTF).
+
+
+CONTROLS
+--------
+IN CAR: W/S drive, A/D steer, SPACE handbrake, SHIFT nitro, F exit.
+ON FOOT: W/A/S/D walk, SHIFT sprint, SPACE jump, F enter car, P call car.
+
+LOADING SCREEN
+--------------
+The Miami pixel-art loading screen appears immediately when the page opens.
+It reports the startup phase and loading progress. The game is revealed only
+when the map, collision, player and NPC initialization is complete. If a load
+fails, the screen displays the error and a RETRY button.
