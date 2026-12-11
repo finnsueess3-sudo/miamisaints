@@ -35,21 +35,27 @@ jobs:
           )
           for file in "${required[@]}"; do
             if [ ! -s "$file" ]; then
-              echo "::error title=Missing required asset::$file"
+              echo "MISSING: $file"
               missing=1
             fi
           done
-          npc_count=$(find "Miami_Saints_Crime_Lords_Roadmarked/characters/npc" -maxdepth 1 -type f -name '*.glb.xz' 2>/dev/null | wc -l | tr -d ' ')
+
+          npc_count=0
+          if [ -d "Miami_Saints_Crime_Lords_Roadmarked/characters/npc" ]; then
+            npc_count=$(find "Miami_Saints_Crime_Lords_Roadmarked/characters/npc" -maxdepth 1 -type f -name '*.glb.xz' 2>/dev/null | wc -l | tr -d ' ' || true)
+          fi
           echo "NPC character models found: $npc_count"
           if [ "$npc_count" -lt 30 ]; then
-            echo "::error title=Missing NPC models::Expected at least 30 .glb.xz NPC models, found $npc_count"
+            echo "MISSING: expected at least 30 NPC models, found $npc_count"
             missing=1
           fi
+
           if [ "$missing" -eq 0 ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "All source and model checks passed."
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Build waiting for assets::Extract the source and GLB upload packages into this repository. See UPLOAD_GAME_FILES.md and GLB_ASSETS_TO_ADD_LATER.txt."
+            echo "Build is waiting for source/GLB upload. See UPLOAD_GAME_FILES.md."
           fi
 
   explain-missing-files:
