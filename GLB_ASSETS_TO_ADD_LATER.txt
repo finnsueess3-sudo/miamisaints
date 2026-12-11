@@ -1,0 +1,52 @@
+MIAMI SAINTS - GLB ASSETS TO ADD LATER
+======================================
+
+This source-only repository setup intentionally contains no 3D GLB model files.
+Add the original files at the exact paths below after the source archive has
+been extracted and pushed.
+
+CITY
+- Miami_Saints_Crime_Lords_Roadmarked/city-miami-saints-roadmarked.glb.xz
+
+PLAYER
+- Miami_Saints_Crime_Lords_Roadmarked/characters/player/The_Miami_Dealer.glb.xz
+
+NPC MODELS
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Female_Executive.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Priest.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/Athletic_man.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Adventurer.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Bodyguard.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Covert_Spy.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Secret_Agent.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Dahomey_Warrior.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Police_Officer_Nigeria.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Arabian_Oil_Tycoon.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/Teen.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Zulu_Warrior.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Soldier.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Bride.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_African_Warrior.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_American_Sheriff.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Corporate_High-Flier.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/Businesswoman.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/Detective.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Gangster.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Maasai_Warrior.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Wasteland_Survivor.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/Athletic_woman.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Yoruba_Warrior.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/Elder.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Professional_Hitman.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_FRSC_Officer_Nigeria.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Cyberpunk_Hacker.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Beach_Girl.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/The_Prison_Escapee.glb.xz
+- Miami_Saints_Crime_Lords_Roadmarked/characters/npc/Heavy_brute.glb.xz
+
+PUNCH ANIMATION
+- Miami_Saints_Crime_Lords_Roadmarked/characters/animations/The_Soldier@punch.glb
+
+Keep the .glb.xz suffix for the city, player and NPC models. The Python
+server transparently serves those compressed files as normal GLB responses.
+The Punch animation remains a normal .glb file, not .xz.
