@@ -1,0 +1,25 @@
+MIAMI SAINTS — PUNCH / PEDESTRIAN REACTION UPDATE
+================================================
+
+PLAYER PUNCH
+- Added the user-supplied The_Soldier@punch.glb animation as a standalone asset.
+- Its single Punch clip lasts about 0.9 seconds and contains 70 animation channels.
+- The donor and Miami Dealer rigs share the same 69 humanoid bone names. The loader verifies all Punch track targets before enabling the action.
+- Left mouse button plays Punch while the player is walking. The player cannot walk through the punch clip.
+- One nearby NPC in the player's forward reach/cone can be hit per click. Solid GLB collision between player and NPC blocks the hit.
+
+NPC POPULATION / WALKING
+- The pedestrian target has been raised from 62 to 90 instances, using SkeletonUtils clones of the existing NPC GLBs.
+- NPC spawn points and wander targets now query the original GLB's upward-facing triangle support across the map bounds, instead of requiring an authored pedestrian-zone polygon.
+- Water/reflection surfaces are excluded by the GLB support filter. Solid GLB collision checks reject blocked spawn positions and paths.
+- NPC movement remains local and is not allowed to cross unsupported gaps or water.
+
+PUNCH RESPONSE
+- A punch starts a short, low-impulse articulated ragdoll reaction (about 0.72 s).
+- After a brief recovery, the NPC runs away for 5 seconds using its supplied Run animation.
+- After 5 seconds it forgets the punch and returns to normal idle/wander behaviour; no permanent hostility is stored.
+- Vehicle crash ragdolls retain their existing stronger behaviour.
+
+VALIDATION LIMITATION
+- Static validation includes matching the Punch animation track names to the Miami Dealer rig, GLB header/length integrity, JavaScript syntax and ZIP integrity.
+- A full interactive WebGL browser test was not available in this build environment.
