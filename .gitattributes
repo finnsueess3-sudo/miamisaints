@@ -1,0 +1,5 @@
+# Keep compressed 3D assets binary (no line-ending conversion).
+*.glb binary
+*.glb.xz binary
+*.ico binary
+*.png binary
