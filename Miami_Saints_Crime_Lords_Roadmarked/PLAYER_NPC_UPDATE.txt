@@ -1,0 +1,35 @@
+MIAMI SAINTS — PLAYER / NPC UPDATE
+
+Changes in this build:
+- Player character mesh is hidden while seated/driving and visible on foot.
+- Player and all 31 NPC models are increased by 25% relative to their previous
+  in-game scale. NPC collision probes and vehicle-hit bounds follow their size.
+- Player movement is no longer limited to the authored pedestrian polygons or
+  mapped road widths. It uses supported upward-facing triangles from the
+  original Miami GLB, including streets, sidewalks, plazas, parking areas,
+  paths and other real surfaces.
+- Buildings, walls, vehicles and other solid GLB faces remain physical blockers;
+  the map is not replaced by generated proxy boxes.
+- On-foot A/D directions are corrected: A moves left and D moves right.
+- Player movement speed is raised to 3.4 walking and 7.0 sprinting (from 2.65
+  and 5.65).
+- NPC walking uses scaled multi-height body probes against original GLB meshes.
+- Vehicle impacts retain the existing fall/roll animation as the start of the
+  NPC knockdown, then switch to a 20-node articulated joint/Verlet ragdoll.
+- Ragdoll body nodes collide with the original GLB triangles using swept and
+  radial ray probes. Joint lengths are constrained, gravity and impact impulse
+  are simulated, and the NPC blends back to Idle after the knockdown.
+
+Original city GLB, road-network data, pedestrian-zone data, NPC/Player GLBs,
+animations, and asset preparation script are retained.
+
+Run prepare_assets.py from the Miami_Saints_Crime_Lords_Roadmarked folder,
+then start the game with Live Server or START_MIAMI.cmd.
+
+
+LATEST UPDATE — 2026-12-11
+- Left mouse button plays the supplied Punch animation on foot.
+- NPC clones wander on verified original-GLB walkable surfaces outside the authored pedestrian polygons.
+- Spawn/path checks reject water and solid GLB collision.
+- Population target is 90 NPC instances.
+- A punch triggers a low-force articulated ragdoll, then a five-second flee using Run, followed by normal behaviour reset.
