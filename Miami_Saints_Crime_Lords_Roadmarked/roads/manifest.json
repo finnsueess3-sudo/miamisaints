@@ -1,0 +1,62 @@
+{
+  "project": "Miami Saints: Crime Lords — GLB-aligned road network",
+  "sourceGLB": "city-miami-saints-roadmarked.glb",
+  "sourceGLBSHA256": "a22619846f920f392b63bacf0d680eaa92e2679bb5972d4f360b0b0a09430b45",
+  "coordinateSystem": "GLB world coordinates: X/Z ground plane; Y vertical",
+  "roadExtraction": "Road pavement was segmented from the embedded MAT_Miami_Ground textures of the supplied GLB, skeletonized to derive centerlines, then sampled against the same GLB ground triangles for Y elevation.",
+  "heightHandling": "Centerlines, lane centers, road boundaries and shoulders carry per-point GLB Y coordinates. Graph intersections are accepted only when both intersecting road segments have elevations within 1.25 world units.",
+  "coverage": "Mainland, east island, central island roads, causeways and bridge corridors. The lower east paved compound/parking circulation is excluded from public traffic routing.",
+  "summary": {
+    "roadCount": 178,
+    "laneCount": 356,
+    "graphNodeCount": 387,
+    "graphEdgeCount": 390,
+    "intersectionCount": 56,
+    "totalRoadLength": 13141.954192528103,
+    "finalized": true
+  },
+  "debugPreview": "roads/road_network_preview.png",
+  "surfaceMask": "roads/road_surface_mask.png",
+  "elevationPreview": "roads/road_surface_elevation.png",
+  "pedestrianNavigation": {
+    "source": "Upward-facing triangles from original GLB ground meshes; vehicle road boundaries are subtracted with height-aware 3D matching.",
+    "zoneCount": 37,
+    "triangleCount": 21639,
+    "walkableArea": 608430.83,
+    "roadClearance": 0.7,
+    "roadHeightTolerance": 1.25,
+    "heightMin": -5.309,
+    "heightMax": 8.784,
+    "typeCounts": {
+      "sidewalk": 11945,
+      "plaza": 6552,
+      "park": 2462,
+      "waterfront": 680
+    },
+    "roadOverlapArea": 0.0167,
+    "files": [
+      "roads/pedestrian_zones.json",
+      "roads/pedestrian_zones.js",
+      "roads/pedestrian_zones_data.js",
+      "roads/pedestrian_zones_preview.png"
+    ],
+    "runtimeNotes": [
+      "Provides walkability checks, zone lookup, nearest walkable point, random spawn points and straight-segment validation.",
+      "Straight-segment validation is not a full A* pathfinder; game AI must still avoid buildings, props and closed doors."
+    ]
+  },
+  "runtimeCollision": {
+    "source": "Original GLB mesh BufferGeometry triangles and source mesh world transforms",
+    "collisionProxyBoxes": false,
+    "broadphase": "Spatial hash of mesh bounds only; not used as the final collision shape",
+    "contactTest": "Swept vehicle-perimeter raycasts against original GLB triangles using double-sided collision material",
+    "eligibleMeshNodeCount": 1097,
+    "triangleCount": 598093,
+    "excludedSurfaces": [
+      "ground/deck and pavement surfaces (handled by measured road-deck support)",
+      "water/reflection surfaces",
+      "airport runway surface; associated fence geometry remains collidable"
+    ],
+    "vehicleSamples": "Eight perimeter points at three heights for player and NPC cars"
+  }
+}
