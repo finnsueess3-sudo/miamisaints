@@ -1,0 +1,50 @@
+{
+  "title": "Miami GLB all-surface driveability and NPC route validation",
+  "date": "2026-12-10",
+  "sourceModel": "city-miami-saints-roadmarked.glb",
+  "sourceRoadNetwork": {
+    "roads": 178,
+    "directedLanes": 356,
+    "nodes": 387,
+    "edges": 390
+  },
+  "invalidRoadShortcutsFiltered": ["road_0133", "road_0134"],
+  "verifiedBridgeRoutes": {
+    "road_0071": {"startSurfaceY": 0.09, "endSurfaceY": 7.78, "role": "West Mainland ramp up to MainBridge"},
+    "road_0072": {"startSurfaceY": 7.78, "endSurfaceY": 0.09, "role": "MainBridge ramp down to West Mainland"},
+    "road_0076": {"startSurfaceY": 7.78, "endSurfaceY": 7.78, "role": "MainBridge deck connector"},
+    "road_0077": {"startSurfaceY": 7.78, "endSurfaceY": 7.78, "role": "MainBridge deck connector"}
+  },
+  "npcRouteGraph": {
+    "directedSegmentsAfterFiltering": 352,
+    "segmentsWithDirectNextRoute": 295,
+    "terminalSegmentsWithReverseFallback": 57,
+    "segmentsLongerThan58WorldUnits": 160,
+    "routeSupportThreshold": 0.65
+  },
+  "glbSurfaceAnalysis": {
+    "upwardFacingSupportTriangles": 107004,
+    "eligibleMeshInstances": 269,
+    "minimumNpcRouteSurfaceSampleCoverage": 0.8,
+    "npcRoutesBelow65PercentSupport": 0,
+    "sourceLaneSamplesSupportedBeforeFilteringFalseShortcuts": 7346,
+    "sourceLaneSamplesTestedBeforeFilteringFalseShortcuts": 7347,
+    "sourceLaneSampleCoverageBeforeFilteringFalseShortcuts": 0.9998638900231387
+  },
+  "runtimeChanges": [
+    "GLB upward-facing triangle support is authoritative for player and NPC vehicle height.",
+    "Nine vehicle support points use centre-deck anchoring to avoid stacked-road height jumps.",
+    "Road and NPC lane Y profiles are re-sampled against GLB triangles at approximately 4 to 5.5 world-unit intervals.",
+    "NPC route graph is split at actual road-network junction nodes.",
+    "NPC lane changes require supported GLB surface and collision-free swept footprints.",
+    "NPCs slow behind vehicles ahead and wait when no safe route corridor exists.",
+    "Water, sky, reflections, vegetation and small props are excluded from vehicle support; solid mesh faces remain collision geometry.",
+    "Player/NPC car-to-car contacts require vertical vehicle-hull overlap, preventing false collisions between stacked bridge and lower-road lanes."
+  ],
+  "validationNotes": [
+    "The two rejected shortcut roads have at least 3 of 5 steep-segment height probes mismatching the actual GLB surface by more than 2.4 world units.",
+    "All verified bridge ramps/connectors remain in the NPC route network.",
+    "JavaScript module syntax and ZIP integrity are checked after packaging.",
+    "An interactive browser/WebGL driving test could not be completed in this environment."
+  ]
+}
